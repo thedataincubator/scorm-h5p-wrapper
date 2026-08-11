@@ -62,9 +62,20 @@ var onCompleted = function (result) {
   }
 }
 
-H5P.externalDispatcher.on('xAPI', function (event) {
-  console.log('xAPI event: ' + JSON.stringify(event));
-  if (event.data.statement.result) {
-    onCompleted(event.data.statement.result);
+// Wait for H5P to be defined before registering event listeners
+function initializeH5PListeners() {
+  if (typeof H5P !== 'undefined' && H5P.externalDispatcher) {
+    H5P.externalDispatcher.on('xAPI', function (event) {
+      console.log('xAPI event: ' + JSON.stringify(event));
+      if (event.data.statement.result) {
+        onCompleted(event.data.statement.result);
+      }
+    });
+  } else {
+    // Retry if H5P is not yet defined
+    setTimeout(initializeH5PListeners, 100);
   }
-});
+}
+
+// Call this after the H5P instance is created
+window.initH5PAdapter = initializeH5PListeners;

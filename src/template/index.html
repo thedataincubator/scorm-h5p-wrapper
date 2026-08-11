@@ -21,8 +21,37 @@
   <body>
     <div style="width:100%;height:100%" id="h5p-container"></div>
     <script type="text/javascript">
-      var element = document.getElementById("h5p-container");
-      const h5p = new H5PStandalone.H5P(element, "workspace");
+      // Fetch the H5P content metadata
+      fetch('workspace/h5p.json')
+        .then(response => response.json())
+        .then(contentMetadata => {
+          var element = document.getElementById("h5p-container");
+
+          // Create H5P integration config
+          const integration = {
+            baseUrl: window.location.origin + window.location.pathname,
+            url: window.location.origin + window.location.pathname,
+            contents: {
+              'cid-1': contentMetadata
+            },
+            ajax: {},
+            l10n: {
+              H5P: {}
+            }
+          };
+
+          // Set the H5P integration globally
+          window.H5PIntegration = integration;
+
+          // Create H5P instance with the content metadata object
+          const h5p = new H5PStandalone.H5P(element, contentMetadata);
+          // Initialize H5P event listeners after H5P is created
+          window.initH5PAdapter();
+        })
+        .catch(error => {
+          console.error('Error loading H5P content:', error);
+          document.getElementById("h5p-container").innerHTML = '<p>Error loading H5P content</p>';
+        });
     </script>
   </body>
 </html>
