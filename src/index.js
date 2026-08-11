@@ -1,8 +1,6 @@
 const _ = require("lodash");
 const chalk = require("chalk");
-const creator = require("./creator").default;
 const CsvWriter = require("csv-writer");
-const decompress = require("decompress");
 const express = require("express");
 const filesize = require("filesize");
 const fileupload = require("express-fileupload");
@@ -10,6 +8,7 @@ const fs = require("fs-extra");
 const fsExtra = require("fs-extra");
 const ON_DEATH = require("death")({ uncaughtException: true });
 const path = require("path");
+const { convertH5pToScorm } = require("./converter");
 
 const port = process.env.PORT || 80;
 const useStatistics = process.env.USE_STATISTICS
@@ -84,51 +83,36 @@ ON_DEATH(function(signal, err) {
 
       // create a working directory for the unpackaged H5P files
       const workspaceName = h5pContentBaseDir + "/" + uploadedFile.name;
-      await decompress(uploadedFilePath, workspaceName);
-      await fs.remove(uploadedFilePath);
 
-      // read content type and version from H5P metadata
+      let filename = "";
       let contentType = "unknown";
       let contentTypeMachineName = "unknown";
       let contentTypeVersion = "unknown";
-      try {
-        const h5pMetadata = await fsExtra.readJSON(workspaceName + "/h5p.json");
-        const mainLibrary = h5pMetadata.preloadedDependencies.find(
-          dep => dep.machineName === h5pMetadata.mainLibrary
-        );
-        contentType = `${mainLibrary.machineName}-${mainLibrary.majorVersion}.${mainLibrary.minorVersion}`;
-        contentTypeMachineName = mainLibrary.machineName;
-        contentTypeVersion = `${mainLibrary.majorVersion}.${mainLibrary.minorVersion}`;
-      } catch (error) {
-        console.error(
-          chalk.red(
-            new Date().toLocaleString() +
-              " - Could not read main library of content."
-          )
-        );
-      }
 
-      // package SCORM
-      let filename = "";
       try {
-        filename = await creator(
+        // Use the converter function to handle the conversion
+        const result = await convertH5pToScorm(
+          uploadedFilePath,
           outputDir,
-          workspaceName,
           tempDir,
           masteryScore
         );
+        filename = result.filename;
+        contentType = result.contentType;
+        contentTypeMachineName = result.contentTypeMachineName;
+        contentTypeVersion = result.contentTypeVersion;
       } catch (error) {
-        console.error(chalk.red(new Date().toLocaleString() + " - " + error));
-        filename = "";
-      } finally {
-        await fs.remove(workspaceName);
-      }
-      if (!filename) {
+        console.error(chalk.red(new Date().toLocaleString() + " - " + error.message));
         return res
           .status(400)
           .send(
             "Something went wrong when creating the SCORM package. Try again!"
           );
+      } finally {
+        // Clean up uploaded file
+        await fs.remove(uploadedFilePath);
+        // Clean up workspace (converter already cleans temp, but clean base just in case)
+        await fs.remove(workspaceName);
       }
 
       // Send created SCORM file to user and delete it
