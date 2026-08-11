@@ -24,11 +24,12 @@
       document.addEventListener('DOMContentLoaded', function () {
         const el = document.getElementById('h5p-container');
 
+        const baseURL = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
         // h5p-standalone v3.x requires an options object with proper paths
         const options = {
-          h5pJsonPath: '/workspace',  // Absolute path to the extracted H5P content folder
-          frameJs: '/frame.bundle.js',  // Absolute path to the frame bundle
-          frameCss: '/styles/h5p.css',   // Absolute path to the H5P styles
+          h5pJsonPath: `${baseURL}/workspace`,  // Path to the extracted H5P content folder
+          frameJs: 'frame.bundle.js',  // Path to the frame bundle
+          frameCss: 'styles/h5p.css',   // Path to the H5P styles
           frame: false,  // Don't show the frame UI
           copyright: false,
           export: false,
