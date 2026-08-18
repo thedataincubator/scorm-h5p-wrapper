@@ -31,7 +31,7 @@ var creator = async (outputDir, h5pContentDir, tempDir, masteryScore) => {
     const h5p = await fs.readJSON(h5pContentDir + "/h5p.json");
     return await new Promise((resolve, reject) => {
       const options = {
-        version: "1.2",
+        version: "2004 3rd Edition",
         organization:
           h5p.authors && h5p.authors[0] ? h5p.authors[0].name : "H5P Author",
         title: h5p.title || "H5P Content",
