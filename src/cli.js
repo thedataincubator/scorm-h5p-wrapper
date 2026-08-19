@@ -59,6 +59,11 @@ if (!h5pFilePath) {
   process.exit(1);
 }
 
+// Resolve paths relative to the directory where npm command was invoked (or process cwd if run directly)
+const workingDir = process.env.INIT_CWD || process.cwd();
+h5pFilePath = path.resolve(workingDir, h5pFilePath);
+outputDir = path.resolve(workingDir, outputDir);
+
 // Main conversion function
 (async () => {
   try {
