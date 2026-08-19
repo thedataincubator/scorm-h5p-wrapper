@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "copy-h5p-standalone": "cp -R node_modules/h5p-standalone/dist/* src/template",
+    "postinstall": "npm run copy-h5p-standalone",
     "convert": "node ./src/cli.js"
   },
   "repository": {

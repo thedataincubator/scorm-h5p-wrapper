@@ -26,7 +26,6 @@ As a conclusion, you should only package H5P into SCORM if there are compelling 
 * It's a NodeJS application, so get NodeJS and NPM for your system.
 * Clone this repository
 * ``npm install``
-* ``npm run copy-h5p-standalone`` to copy necessary files into the template directory
 
 ## Usage
 
