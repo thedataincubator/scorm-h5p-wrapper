@@ -1,7 +1,10 @@
 src/workspace/*
 node_modules/**
 src/template/frame.bundle.js
+src/template/h5p.d.ts
 src/template/main.bundle.js
+src/template/main.bundle.js.LICENSE.txt
 src/template/fonts/*
+src/template/images/*
 src/template/styles/*
 statistics.csv
