@@ -30,12 +30,84 @@ As a conclusion, you should only package H5P into SCORM if there are compelling 
 
 ## Usage
 
-For detailed command-line usage instructions, see [CLI_USAGE.md](CLI_USAGE.md).
+### Command-Line Usage
 
-### Quick Start
-
+#### Basic Usage
 ```bash
-npm run convert path/to/file.h5p
+node src/cli.js <h5p-file-path>
 ```
 
-This will convert the H5P file to a SCORM package in the current directory.
+#### With npm script
+```bash
+npm run convert <h5p-file-path>
+```
+
+#### Examples
+
+**Simple conversion:**
+```bash
+node src/cli.js myfile.h5p
+```
+
+**With custom output directory:**
+```bash
+node src/cli.js myfile.h5p -o ./my-scorm-files
+```
+
+**With mastery score:**
+```bash
+node src/cli.js myfile.h5p -m 80
+```
+
+**With all options:**
+```bash
+node src/cli.js myfile.h5p --output ./output --temp ./workspace --mastery 80
+```
+
+**Show help:**
+```bash
+node src/cli.js --help
+```
+
+#### CLI Options
+
+| Option | Short | Description | Default |
+|--------|-------|-------------|---------|
+| `--output <dir>` | `-o` | Output directory for SCORM file | `.` (current directory) |
+| `--temp <dir>` | `-t` | Temporary directory for workspace | `./temp` |
+| `--mastery <score>` | `-m` | Mastery score for SCORM | undefined |
+| `--help` | `-h` | Show help message | N/A |
+
+### Programmatic Usage
+
+The converter module can also be imported and used in other Node.js code:
+
+```javascript
+const { convertH5pToScorm } = require('./src/converter');
+
+const result = await convertH5pToScorm(
+  'path/to/file.h5p',
+  'output/directory',
+  'temp/directory',
+  80  // mastery score (optional)
+);
+
+console.log(result);
+// Output:
+// {
+//   filename: 'scorm_1234567890.zip',
+//   contentType: 'h5p-type-1.0',
+//   contentTypeMachineName: 'h5p-type',
+//   contentTypeVersion: '1.0'
+// }
+```
+
+### Cleanup
+
+The CLI creates temporary directories (`./temp` by default) that contain extracted H5P contents. These are cleaned up automatically after conversion.
+
+If you want to use different directories or need to preserve temporary files for debugging, use the `--temp` option:
+
+```bash
+node src/cli.js myfile.h5p -t ./debug-temp
+```
