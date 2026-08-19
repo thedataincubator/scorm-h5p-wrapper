@@ -27,40 +27,37 @@ As a conclusion, you should only package H5P into SCORM if there are compelling 
 * Clone this repository
 * ``npm install``
 
+After installation, you can run the converter using `npx scorm-h5p-wrapper` or install globally with `npm install -g` to use `scorm-h5p-wrapper` directly.
+
 ## Usage
 
 ### Command-Line Usage
 
 #### Basic Usage
 ```bash
-node src/cli.js <h5p-file-path>
-```
-
-#### With npm script
-```bash
-npm run convert <h5p-file-path>
+scorm-h5p-wrapper <h5p-file-path>
 ```
 
 #### Examples
 
 **Simple conversion:**
 ```bash
-node src/cli.js myfile.h5p
+scorm-h5p-wrapper myfile.h5p
 ```
 
 **With custom output directory:**
 ```bash
-node src/cli.js myfile.h5p -o ./my-scorm-files
+scorm-h5p-wrapper myfile.h5p -o ./my-scorm-files
 ```
 
 **With mastery score:**
 ```bash
-node src/cli.js myfile.h5p -m 80
+scorm-h5p-wrapper myfile.h5p -m 80
 ```
 
 **Show help:**
 ```bash
-node src/cli.js --help
+scorm-h5p-wrapper --help
 ```
 
 #### CLI Options

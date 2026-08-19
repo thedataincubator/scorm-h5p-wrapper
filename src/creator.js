@@ -1,7 +1,8 @@
 var scopackager = require("simple-scorm-packager");
 var fs = require("fs-extra");
+var path = require("path");
 
-const templateDir = "./src/template";
+const templateDir = path.join(__dirname, "template");
 
 var cleanAndTrim = text => {
   var textClean = text.replace(/[^a-zA-Z\d\s]/g, "");
