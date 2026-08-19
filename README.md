@@ -58,11 +58,6 @@ node src/cli.js myfile.h5p -o ./my-scorm-files
 node src/cli.js myfile.h5p -m 80
 ```
 
-**With all options:**
-```bash
-node src/cli.js myfile.h5p --output ./output --temp ./workspace --mastery 80
-```
-
 **Show help:**
 ```bash
 node src/cli.js --help
@@ -73,7 +68,6 @@ node src/cli.js --help
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
 | `--output <dir>` | `-o` | Output directory for SCORM file | `.` (current directory) |
-| `--temp <dir>` | `-t` | Temporary directory for workspace | `./temp` |
 | `--mastery <score>` | `-m` | Mastery score for SCORM | undefined |
 | `--help` | `-h` | Show help message | N/A |
 
@@ -103,10 +97,4 @@ console.log(result);
 
 ### Cleanup
 
-The CLI creates temporary directories (`./temp` by default) that contain extracted H5P contents. These are cleaned up automatically after conversion.
-
-If you want to use different directories or need to preserve temporary files for debugging, use the `--temp` option:
-
-```bash
-node src/cli.js myfile.h5p -t ./debug-temp
-```
+The CLI creates temporary directories in the system temp directory that contain extracted H5P contents. These are cleaned up automatically after conversion.

@@ -5,6 +5,7 @@ const { convertH5pToScorm } = require("./converter");
 const fs = require("fs-extra");
 const filesize = require("filesize");
 const path = require("path");
+const os = require("os");
 
 const args = process.argv.slice(2);
 
@@ -21,7 +22,6 @@ ${chalk.bold("Arguments:")}
 
 ${chalk.bold("Options:")}
   -o, --output <dir>      Output directory for SCORM file (default: current directory)
-  -t, --temp <dir>        Temporary directory for workspace (default: ./temp)
   -m, --mastery <score>   Mastery score for SCORM (default: undefined)
   -h, --help             Show this help message
 
@@ -35,7 +35,6 @@ ${chalk.bold("Examples:")}
 // Parse arguments
 let h5pFilePath = "";
 let outputDir = ".";
-let tempDir = "temp";
 let masteryScore = undefined;
 
 for (let i = 0; i < args.length; i++) {
@@ -46,8 +45,6 @@ for (let i = 0; i < args.length; i++) {
     process.exit(0);
   } else if (arg === "-o" || arg === "--output") {
     outputDir = args[++i];
-  } else if (arg === "-t" || arg === "--temp") {
-    tempDir = args[++i];
   } else if (arg === "-m" || arg === "--mastery") {
     masteryScore = args[++i];
   } else if (!arg.startsWith("-")) {
@@ -70,6 +67,10 @@ if (!h5pFilePath) {
         new Date().toLocaleString() + " - Starting H5P to SCORM conversion"
       )
     );
+
+    // Create temp directory
+    const tempPrefix = path.join(os.tmpdir(), "scorm-h5p-");
+    const tempDir = await fs.mkdtemp(tempPrefix);
 
     // Get file size before conversion
     const stats = await fs.stat(h5pFilePath);
