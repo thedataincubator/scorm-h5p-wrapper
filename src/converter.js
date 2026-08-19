@@ -82,10 +82,11 @@ async function convertH5pToScorm(
       contentTypeVersion
     };
   } finally {
-    // Cleanup workspace
+    // Cleanup workspace and temp directory
     try {
       await fs.remove(workspaceName);
       await fs.remove(workspaceTempDir);
+      await fs.remove(tempDir);
     } catch (error) {
       console.warn(
         chalk.yellow(
