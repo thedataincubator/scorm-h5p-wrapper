@@ -1,6 +1,6 @@
 const chalk = require("chalk");
 const creator = require("./creator").default;
-const decompress = require("decompress");
+const extract = require("extract-zip");
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -33,7 +33,8 @@ async function convertH5pToScorm(
 
   try {
     // Extract H5P file (ZIP archive)
-    await decompress(h5pFilePath, workspaceName);
+    await fs.ensureDir(workspaceName);
+    await extract(h5pFilePath, { dir: workspaceName });
 
     // Read content type and version from H5P metadata
     let contentType = "unknown";
