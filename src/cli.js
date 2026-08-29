@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 // Help text
 const showHelp = () => {
   console.log(`
-${chalk.bold("scorm-h5p-converter CLI")}
+${chalk.bold("scorm-h5p-wrapper CLI")}
 
 ${chalk.bold("Usage:")}
   node src/cli.js <h5p-file-path> [options]

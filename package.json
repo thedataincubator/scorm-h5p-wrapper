@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "description": "A SCORM wrapper for h5p content",
   "main": "src/converter.js",
-  "bin": {
-    "scorm-h5p-wrapper": "src/cli.js"
-  },
+  "bin": "src/cli.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "copy-h5p-standalone": "cp -R node_modules/h5p-standalone/dist/* src/template",
@@ -13,18 +11,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sr258/scorm-h5p-wrapper.git"
+    "url": "git+https://github.com/thedataincubator/scorm-h5p-wrapper.git"
   },
   "keywords": [
     "h5p",
     "scorm"
   ],
-  "author": "Sebastian Rettig",
+  "author": "Sebastian Rettig, Robert Schroll",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/sr258/scorm-h5p-wrapper/issues"
+    "url": "https://github.com/thedataincubator/scorm-h5p-wrapper/issues"
   },
-  "homepage": "https://github.com/sr258/scorm-h5p-wrapper#readme",
+  "homepage": "https://github.com/thedataincubator/scorm-h5p-wrapper#readme",
   "dependencies": {
     "chalk": "^3.0.0",
     "extract-zip": "^2.0.1",
