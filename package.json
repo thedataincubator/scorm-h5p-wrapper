@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A SCORM wrapper for h5p content",
   "main": "src/converter.js",
-  "bin": "src/cli.js",
+  "bin": "./src/cli.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "copy-h5p-standalone": "cp -R node_modules/h5p-standalone/dist/* src/template",
