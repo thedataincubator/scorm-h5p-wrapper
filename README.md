@@ -50,6 +50,16 @@ scorm-h5p-wrapper myfile.h5p
 scorm-h5p-wrapper myfile.h5p -o ./my-scorm-files
 ```
 
+**With custom output filename:**
+```bash
+scorm-h5p-wrapper myfile.h5p -o ./output.zip
+```
+
+**With custom output filename and path:**
+```bash
+scorm-h5p-wrapper myfile.h5p -o ./custom-folder/mypackage.zip
+```
+
 **With mastery score:**
 ```bash
 scorm-h5p-wrapper myfile.h5p -m 80
@@ -69,7 +79,7 @@ scorm-h5p-wrapper --help
 
 | Option | Short | Description | Default |
 |--------|-------|-------------|---------|
-| `--output <dir>` | `-o` | Output directory for SCORM file | `.` (current directory) |
+| `--output <path>` | `-o` | Output directory or filename for SCORM package. Can be a directory (file will use input name with .zip extension) or a full file path (including custom filename). | `.` (current directory) |
 | `--mastery <score>` | `-m` | Mastery score for SCORM | undefined |
 | `--components <file>` | `-c` | Path to H5P file containing components to merge into workspace | undefined |
 | `--help` | `-h` | Show help message | N/A |

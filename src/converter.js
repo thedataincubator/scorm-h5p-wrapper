@@ -11,6 +11,7 @@ const path = require("path");
  * @param {string} tempDir - Directory for temporary workspace files
  * @param {string} masteryScore - Mastery score for SCORM (optional)
  * @param {string} componentsFilePath - Path to H5P file containing components (optional)
+ * @param {string} desiredOutputFilename - Desired output filename (optional, if not provided uses input filename with .zip extension)
  * @returns {Promise<{filename: string, contentType: string, contentTypeMachineName: string, contentTypeVersion: string}>}
  */
 async function convertH5pToScorm(
@@ -18,7 +19,8 @@ async function convertH5pToScorm(
   outputDir,
   tempDir,
   masteryScore,
-  componentsFilePath
+  componentsFilePath,
+  desiredOutputFilename
 ) {
   // Validate input file exists
   if (!(await fs.pathExists(h5pFilePath))) {
@@ -77,8 +79,13 @@ async function convertH5pToScorm(
     }
 
     // Package SCORM
-    const inputBasename = path.basename(h5pFilePath, path.extname(h5pFilePath));
-    const filename = `${inputBasename}.zip`;
+    let filename;
+    if (desiredOutputFilename) {
+      filename = desiredOutputFilename;
+    } else {
+      const inputBasename = path.basename(h5pFilePath, path.extname(h5pFilePath));
+      filename = `${inputBasename}.zip`;
+    }
     try {
       await creator(outputDir, workspaceName, workspaceTempDir, masteryScore, filename);
     } catch (error) {

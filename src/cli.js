@@ -21,7 +21,9 @@ ${chalk.bold("Arguments:")}
   <h5p-file-path>  Path to the H5P file to convert
 
 ${chalk.bold("Options:")}
-  -o, --output <dir>       Output directory for SCORM file (default: current directory)
+  -o, --output <path>      Output directory or filename (default: current directory)
+                           - If a directory: creates file with input name + .zip extension
+                           - If a filename/path: creates file with specified name
   -m, --mastery <score>    Mastery score for SCORM (default: undefined)
   -c, --components <file>  Path to H5P file containing components (optional, will be extracted into workspace)
   -h, --help               Show this help message
@@ -30,8 +32,8 @@ ${chalk.bold("Examples:")}
   node src/cli.js myfile.h5p
   node src/cli.js myfile.h5p -o ./scorm-output -m 80
   node src/cli.js myfile.h5p --output ./scorm-output --mastery 80
-  node src/cli.js myfile.h5p -c components.h5p
-  node src/cli.js myfile.h5p -c components.h5p -o ./scorm-output
+  node src/cli.js myfile.h5p -o ./custom-name.zip
+  node src/cli.js myfile.h5p -c components.h5p -o ./output/mypackage.zip
 `);
 };
 
@@ -91,16 +93,41 @@ if (componentsFilePath) {
     const stats = await fs.stat(h5pFilePath);
     const fileSizeFormatted = filesize(stats.size);
 
+    // Check if outputDir is actually a filename (not a directory)
+    let finalOutputDir = outputDir;
+    let desiredOutputFilename = undefined;
+
+    try {
+      const outputStats = await fs.stat(outputDir);
+      if (!outputStats.isDirectory()) {
+        // outputDir exists but is a file, treat as desired filename
+        desiredOutputFilename = path.basename(outputDir);
+        finalOutputDir = path.dirname(outputDir);
+      }
+    } catch (error) {
+      // outputDir doesn't exist - check if it looks like a filename
+      const basename = path.basename(outputDir);
+      // If basename has an extension (contains a dot), treat as filename
+      if (basename.includes(".")) {
+        desiredOutputFilename = basename;
+        finalOutputDir = path.dirname(outputDir);
+      } else {
+        // No extension, treat as directory
+        finalOutputDir = outputDir;
+      }
+    }
+
     // Perform conversion
     const result = await convertH5pToScorm(
       h5pFilePath,
-      outputDir,
+      finalOutputDir,
       tempDir,
       masteryScore,
-      componentsFilePath
+      componentsFilePath,
+      desiredOutputFilename
     );
 
-    const outputPath = path.join(outputDir, result.filename);
+    const outputPath = path.join(finalOutputDir, result.filename);
 
     // Get output file size
     const outputStats = await fs.stat(outputPath);
