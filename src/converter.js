@@ -77,18 +77,13 @@ async function convertH5pToScorm(
     }
 
     // Package SCORM
-    let filename = "";
+    const inputBasename = path.basename(h5pFilePath, path.extname(h5pFilePath));
+    const filename = `${inputBasename}.zip`;
     try {
-      filename = await creator(outputDir, workspaceName, workspaceTempDir, masteryScore);
+      await creator(outputDir, workspaceName, workspaceTempDir, masteryScore, filename);
     } catch (error) {
       throw new Error(
         `Failed to create SCORM package: ${error.message}`
-      );
-    }
-
-    if (!filename) {
-      throw new Error(
-        "SCORM package creation failed - no filename returned"
       );
     }
 

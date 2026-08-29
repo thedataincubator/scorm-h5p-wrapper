@@ -9,7 +9,16 @@ var cleanAndTrim = text => {
   return textClean.replace(/\s/g, "");
 };
 
-var creator = async (outputDir, h5pContentDir, tempDir, masteryScore) => {
+var generateDefaultFilename = (options) => {
+  return cleanAndTrim(options.title) +
+    "_v" +
+    options.package.version +
+    "_" +
+    options.package.date +
+    ".zip";
+};
+
+var creator = async (outputDir, h5pContentDir, tempDir, masteryScore, outputFilename) => {
   const oldConsoleLog = console.log;
   const log = "";
   console.log = message => `${log}${message}\n`;
@@ -50,14 +59,15 @@ var creator = async (outputDir, h5pContentDir, tempDir, masteryScore) => {
       };
       scopackager(options, async () => {
         await fs.remove(tempDir);
-        resolve(
-          cleanAndTrim(options.title) +
-            "_v" +
-            options.package.version +
-            "_" +
-            options.package.date +
-            ".zip"
-        );
+        // Rename the file created by scopackager to our desired output filename
+        const defaultFilename = generateDefaultFilename(options);
+        const defaultPath = path.join(outputDir, defaultFilename);
+        const desiredPath = path.join(outputDir, outputFilename);
+
+        if (defaultPath !== desiredPath && await fs.pathExists(defaultPath)) {
+          await fs.rename(defaultPath, desiredPath);
+        }
+        resolve();
       });
     });
   } catch (e) {
