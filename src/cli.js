@@ -21,14 +21,17 @@ ${chalk.bold("Arguments:")}
   <h5p-file-path>  Path to the H5P file to convert
 
 ${chalk.bold("Options:")}
-  -o, --output <dir>      Output directory for SCORM file (default: current directory)
-  -m, --mastery <score>   Mastery score for SCORM (default: undefined)
-  -h, --help             Show this help message
+  -o, --output <dir>       Output directory for SCORM file (default: current directory)
+  -m, --mastery <score>    Mastery score for SCORM (default: undefined)
+  -c, --components <file>  Path to H5P file containing components (optional, will be extracted into workspace)
+  -h, --help               Show this help message
 
 ${chalk.bold("Examples:")}
   node src/cli.js myfile.h5p
   node src/cli.js myfile.h5p -o ./scorm-output -m 80
   node src/cli.js myfile.h5p --output ./scorm-output --mastery 80
+  node src/cli.js myfile.h5p -c components.h5p
+  node src/cli.js myfile.h5p -c components.h5p -o ./scorm-output
 `);
 };
 
@@ -36,6 +39,7 @@ ${chalk.bold("Examples:")}
 let h5pFilePath = "";
 let outputDir = ".";
 let masteryScore = undefined;
+let componentsFilePath = undefined;
 
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
@@ -47,6 +51,8 @@ for (let i = 0; i < args.length; i++) {
     outputDir = args[++i];
   } else if (arg === "-m" || arg === "--mastery") {
     masteryScore = args[++i];
+  } else if (arg === "-c" || arg === "--components") {
+    componentsFilePath = args[++i];
   } else if (!arg.startsWith("-")) {
     h5pFilePath = arg;
   }
@@ -63,6 +69,10 @@ if (!h5pFilePath) {
 const workingDir = process.env.INIT_CWD || process.cwd();
 h5pFilePath = path.resolve(workingDir, h5pFilePath);
 outputDir = path.resolve(workingDir, outputDir);
+
+if (componentsFilePath) {
+  componentsFilePath = path.resolve(workingDir, componentsFilePath);
+}
 
 // Main conversion function
 (async () => {
@@ -86,7 +96,8 @@ outputDir = path.resolve(workingDir, outputDir);
       h5pFilePath,
       outputDir,
       tempDir,
-      masteryScore
+      masteryScore,
+      componentsFilePath
     );
 
     const outputPath = path.join(outputDir, result.filename);

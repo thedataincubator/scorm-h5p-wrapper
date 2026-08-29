@@ -55,6 +55,11 @@ scorm-h5p-wrapper myfile.h5p -o ./my-scorm-files
 scorm-h5p-wrapper myfile.h5p -m 80
 ```
 
+**With components file (skinny content + components):**
+```bash
+scorm-h5p-wrapper skinny-content.h5p -c components.h5p -o ./my-scorm-files
+```
+
 **Show help:**
 ```bash
 scorm-h5p-wrapper --help
@@ -66,6 +71,7 @@ scorm-h5p-wrapper --help
 |--------|-------|-------------|---------|
 | `--output <dir>` | `-o` | Output directory for SCORM file | `.` (current directory) |
 | `--mastery <score>` | `-m` | Mastery score for SCORM | undefined |
+| `--components <file>` | `-c` | Path to H5P file containing components to merge into workspace | undefined |
 | `--help` | `-h` | Show help message | N/A |
 
 ### Programmatic Usage
@@ -79,7 +85,8 @@ const result = await convertH5pToScorm(
   'path/to/file.h5p',
   'output/directory',
   'temp/directory',
-  80  // mastery score (optional)
+  80,  // mastery score (optional)
+  'path/to/components.h5p'  // components file (optional)
 );
 
 console.log(result);

@@ -10,13 +10,15 @@ const path = require("path");
  * @param {string} outputDir - Directory where the SCORM file will be saved
  * @param {string} tempDir - Directory for temporary workspace files
  * @param {string} masteryScore - Mastery score for SCORM (optional)
+ * @param {string} componentsFilePath - Path to H5P file containing components (optional)
  * @returns {Promise<{filename: string, contentType: string, contentTypeMachineName: string, contentTypeVersion: string}>}
  */
 async function convertH5pToScorm(
   h5pFilePath,
   outputDir,
   tempDir,
-  masteryScore
+  masteryScore,
+  componentsFilePath
 ) {
   // Validate input file exists
   if (!(await fs.pathExists(h5pFilePath))) {
@@ -35,6 +37,20 @@ async function convertH5pToScorm(
     // Extract H5P file (ZIP archive)
     await fs.ensureDir(workspaceName);
     await extract(h5pFilePath, { dir: workspaceName });
+
+    // Extract components file if provided
+    if (componentsFilePath) {
+      if (!(await fs.pathExists(componentsFilePath))) {
+        throw new Error(`Components H5P file not found: ${componentsFilePath}`);
+      }
+      console.log(
+        chalk.blue(
+          new Date().toLocaleString() +
+            ` - Extracting components from: ${componentsFilePath}`
+        )
+      );
+      await extract(componentsFilePath, { dir: workspaceName });
+    }
 
     // Read content type and version from H5P metadata
     let contentType = "unknown";
