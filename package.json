@@ -7,7 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "copy-h5p-standalone": "cp -R $(npm root)/h5p-standalone/dist/* src/template",
-    "postinstall": "npm run copy-h5p-standalone"
+    "postinstall": "echo 'hello' && cp -R $(npm root)/h5p-standalone/dist/* src/template"
   },
   "repository": {
     "type": "git",
