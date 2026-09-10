@@ -65,6 +65,8 @@ var onCompleted = function (result) {
       }
     }
   }
+
+  scorm.save()
 }
 
 // Wait for H5P to be defined before registering event listeners
