@@ -26,16 +26,19 @@ window.onunload = function () {
 
 var onCompleted = function (result) {
   var masteryScore;
+  var cmiscore;
   if (scorm.version == "2004") {
     masteryScore = scorm.get("cmi.scaled_passing_score");
+    cmiscore = (attr) => `cmi.score.${attr}`;
   } else if (scorm.version == "1.2") {
     masteryScore = scorm.get("cmi.student_data.mastery_score") / 100;
+    cmiscore = (attr) => `cmi.core.score.${attr}`;
   }
 
-  scorm.set("cmi.core.score.raw", result.score.scaled * 100);
-  scorm.set("cmi.core.score.min", "0");
-  scorm.set("cmi.core.score.max", "100");
-  scorm.set("cmi.core.score.scaled", result.score.scaled * 100);
+  scorm.set(cmiscore("raw"), result.score.scaled * 100);
+  scorm.set(cmiscore("min"), "0");
+  scorm.set(cmiscore("max"), "100");
+  scorm.set(cmiscore("scaled"), result.score.scaled);
 
   if (masteryScore === undefined) {
     scorm.status("set", "completed");
