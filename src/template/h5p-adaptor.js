@@ -1,5 +1,7 @@
 var scorm = pipwerks.SCORM;
 
+const COMPLETED = "http://adlnet.gov/expapi/verbs/completed";
+
 function init() {
   scorm.init();
 }
@@ -70,8 +72,9 @@ function initializeH5PListeners() {
   if (typeof H5P !== 'undefined' && H5P.externalDispatcher) {
     H5P.externalDispatcher.on('xAPI', function (event) {
       console.log('xAPI event: ' + JSON.stringify(event));
-      if (event.data.statement.result) {
-        onCompleted(event.data.statement.result);
+      const statement = event.data.statement;
+      if (statement.verb.id === COMPLETED && statement.result) {
+        onCompleted(statement.result);
       }
     });
   } else {
