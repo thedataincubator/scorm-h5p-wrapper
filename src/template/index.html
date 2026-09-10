@@ -12,6 +12,15 @@
       #h5p-container {
         width: 100%;
         height: 100%;
+        /* This is here to get the display working for the H5P InteractiveVideo.  We want
+           to avoid vertical scrolling, but sizing seems to be based on container width.
+           So we set the container width to keep the height small enough.  The element
+           displays a 16:9 video with a 36px-tall control bar below.  We want the height
+           of the video element to be 100vh - 36px, which means the width should be
+           16/9 * (100vh - 36px) = 177.78vh - 64px.                                      */
+        max-width: calc(177.78vh - 64px);
+        /* Pillarbox if necessary */
+        margin: 0 auto;
       }
 
       @property --ani-color {
