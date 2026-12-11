@@ -54,6 +54,8 @@
       #video {
         flex: 1;
         position: relative;
+        /* Provide sizing for the #h5p-container computed size */
+        container-type: size;
       }
       #h5p-container {
         width: 100%;
@@ -64,7 +66,7 @@
            displays a 16:9 video with a 36px-tall control bar below.  We want the height
            of the video element to be 100vh - 36px, which means the width should be
            16/9 * (100vh - 36px) = 177.78vh - 64px.                                      */
-        max-width: calc(177.78vh - 64px);
+        max-width: calc(177.78cqh - 64px);
         /* Pillarbox if necessary */
         margin: 0 auto;
       }
