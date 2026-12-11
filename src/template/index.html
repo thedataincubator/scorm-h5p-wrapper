@@ -18,18 +18,30 @@
       }
       #left {
         width: 50%;
+        flex: 1;
         display: flex;
         flex-direction: column;
       }
+      body.splitscreen #left{
+        flex: 0 1 auto;
+      }
       #iframe {
         flex: 1;
-        border: none
+        border: none;
+        display: none;
+      }
+      body.splitscreen #iframe {
+        display: block;
       }
       #divider {
         width: 1px;
         background-color: #ddd;
         border: 3px double #ccc;
         cursor: col-resize;
+        display:none;
+      }
+      body.splitscreen #divider {
+        display: block;
       }
       #divider:hover {
         border-color: #bbb;
