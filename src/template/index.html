@@ -150,22 +150,23 @@
         const left = document.getElementById('left');
         const posKey = 'page-divider-left-width';
 
-        function dividerDown(event) {
+        divider.addEventListener('pointerdown', event => {
           document.body.classList.add('resizing');
-          document.body.addEventListener('pointermove', dividerMove);
-          document.body.addEventListener('pointerup', dividerUp)
-        }
-        function dividerMove(event) {
-          left.style.width = `${event.clientX}px`;
-        }
-        function dividerUp(event) {
-          document.body.classList.remove('resizing');
-          document.body.removeEventListener('pointermove', dividerMove);
-          document.body.removeEventListener('pointerup', dividerUp);
-          const widthPerc = left.clientWidth / document.body.clientWidth * 100;
-          localStorage.setItem(posKey, `${widthPerc}%`);
-        }
-        divider.addEventListener('pointerdown', dividerDown);
+          divider.setPointerCapture(event.pointerId);
+        });
+        divider.addEventListener('pointermove', event => {
+          if (divider.hasPointerCapture(event.pointerId)) {
+            left.style.width = `${event.clientX}px`;
+          }
+        });
+        divider.addEventListener('pointerup', event => {
+          if (divider.hasPointerCapture(event.pointerId)) {
+            document.body.classList.remove('resizing');
+            divider.releasePointerCapture(event.pointerId);
+            const widthPerc = left.clientWidth / document.body.clientWidth * 100;
+            localStorage.setItem(posKey, `${widthPerc}%`);
+          }
+        })
         const savedWidth = localStorage.getItem(posKey);
         if (savedWidth) {
           left.style.width = savedWidth;
