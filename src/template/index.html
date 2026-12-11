@@ -9,6 +9,38 @@
         height: 100%;
         overflow: auto;
       }
+      body {
+        display: flex;
+      }
+      body.resizing {
+        user-select: none;
+        cursor: col-resize;
+      }
+      #left {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+      }
+      #iframe {
+        flex: 1;
+        border: none
+      }
+      #divider {
+        width: 1px;
+        background-color: #ddd;
+        border: 3px double #ccc;
+        cursor: col-resize;
+      }
+      #divider:hover {
+        border-color: #bbb;
+      }
+      body.resizing #divider {
+        border-color: #aaa;
+      }
+      #video {
+        flex: 1;
+        position: relative;
+      }
       #h5p-container {
         width: 100%;
         height: 100%;
@@ -77,8 +109,18 @@
     <script type="text/javascript" src="h5p-adaptor.js"></script>
   </head>
   <body>
-    <div id="h5p-container"></div>
-    <div id="loading-screen"><span>Loading</span></div>
+    <div id="left">
+      <div id="video">
+        <div id="h5p-container"></div>
+        <div id="loading-screen"><span>Loading</span></div>
+      </div>
+      <div id="controls">
+        Here's where the controls live.
+      </div>
+    </div>
+    <div id="divider"></div>
+    <iframe id="iframe" src="https://pragmaticdataservices.com"></iframe>
+
     <script type="text/javascript">
       document.addEventListener('DOMContentLoaded', function () {
         const el = document.getElementById('h5p-container');
@@ -102,6 +144,32 @@
           // Hide loading loading screen
           document.getElementById('loading-screen').remove();
         });
+
+        // Set up resizer action
+        const divider = document.getElementById('divider');
+        const left = document.getElementById('left');
+        const posKey = 'page-divider-left-width';
+
+        function dividerDown(event) {
+          document.body.classList.add('resizing');
+          document.body.addEventListener('pointermove', dividerMove);
+          document.body.addEventListener('pointerup', dividerUp)
+        }
+        function dividerMove(event) {
+          left.style.width = `${event.clientX}px`;
+        }
+        function dividerUp(event) {
+          document.body.classList.remove('resizing');
+          document.body.removeEventListener('pointermove', dividerMove);
+          document.body.removeEventListener('pointerup', dividerUp);
+          const widthPerc = left.clientWidth / document.body.clientWidth * 100;
+          localStorage.setItem(posKey, `${widthPerc}%`);
+        }
+        divider.addEventListener('pointerdown', dividerDown);
+        const savedWidth = localStorage.getItem(posKey);
+        if (savedWidth) {
+          left.style.width = savedWidth;
+        }
       });
     </script>
   </body>
