@@ -26,6 +26,7 @@ ${chalk.bold("Options:")}
                            - If a filename/path: creates file with specified name
   -m, --mastery <score>    Mastery score for SCORM (default: undefined)
   -c, --components <file>  Path to H5P file containing components (optional, will be extracted into workspace)
+  --config <key>=<value>   Config map values to get templated into the main index.html JS environment
   -h, --help               Show this help message
 
 ${chalk.bold("Examples:")}
@@ -34,6 +35,7 @@ ${chalk.bold("Examples:")}
   node src/cli.js myfile.h5p --output ./scorm-output --mastery 80
   node src/cli.js myfile.h5p -o ./custom-name.zip
   node src/cli.js myfile.h5p -c components.h5p -o ./output/mypackage.zip
+  node src/cli.js myfile.h5p --config splitURL=https://google.com
 `);
 };
 
@@ -42,6 +44,7 @@ let h5pFilePath = "";
 let outputDir = ".";
 let masteryScore = undefined;
 let componentsFilePath = undefined;
+let configMap = {};
 
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
@@ -55,6 +58,9 @@ for (let i = 0; i < args.length; i++) {
     masteryScore = args[++i];
   } else if (arg === "-c" || arg === "--components") {
     componentsFilePath = args[++i];
+  } else if (arg === "--config") {
+    const [key, value] = args[++i].split("=", 2);
+    configMap[key] = value;
   } else if (!arg.startsWith("-")) {
     h5pFilePath = arg;
   }
@@ -124,7 +130,8 @@ if (componentsFilePath) {
       tempDir,
       masteryScore,
       componentsFilePath,
-      desiredOutputFilename
+      desiredOutputFilename,
+      configMap
     );
 
     const outputPath = path.join(finalOutputDir, result.filename);

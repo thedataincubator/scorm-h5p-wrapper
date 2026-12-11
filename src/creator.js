@@ -18,7 +18,7 @@ var generateDefaultFilename = (options) => {
     ".zip";
 };
 
-var creator = async (outputDir, h5pContentDir, tempDir, masteryScore, outputFilename) => {
+var creator = async (outputDir, h5pContentDir, tempDir, masteryScore, outputFilename, configMap) => {
   const oldConsoleLog = console.log;
   const log = "";
   console.log = message => `${log}${message}\n`;
@@ -32,6 +32,9 @@ var creator = async (outputDir, h5pContentDir, tempDir, masteryScore, outputFile
     overwrite: true,
     recursive: true
   });
+  const index = (await fs.readFile(tempDir + "/index.html")).toString();
+  const modified = index.replaceAll("%%CONFIGMAP%%", JSON.stringify(configMap));
+  await fs.writeFile(tempDir + "/index.html", modified);
   await fs.copy(h5pContentDir, tempDir + "/workspace", {
     errorOnExist: false,
     overwrite: true,

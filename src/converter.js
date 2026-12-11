@@ -20,7 +20,8 @@ async function convertH5pToScorm(
   tempDir,
   masteryScore,
   componentsFilePath,
-  desiredOutputFilename
+  desiredOutputFilename,
+  configMap
 ) {
   // Validate input file exists
   if (!(await fs.pathExists(h5pFilePath))) {
@@ -87,7 +88,7 @@ async function convertH5pToScorm(
       filename = `${inputBasename}.zip`;
     }
     try {
-      await creator(outputDir, workspaceName, workspaceTempDir, masteryScore, filename);
+      await creator(outputDir, workspaceName, workspaceTempDir, masteryScore, filename, configMap);
     } catch (error) {
       throw new Error(
         `Failed to create SCORM package: ${error.message}`

@@ -174,17 +174,19 @@
       <div id="controls">
         <p>Here's some text telling you what's up. asd asd asdf asdf asdf asdf asdf asdf asdf sdf sadf asdf asdf fsadf asdf sadf asdf asdf asdf asdf asdf asdf sadf sdf asdf asdf sadf sdf s</p>
         <div id="buttons">
-          <a href="https://google.com" target="neuralseek-training" class="btn">Open in New Window</a>
+          <a id="new-window" target="neuralseek-training" class="btn">Open in New Window</a>
           <button id="open-pane" class="btn">Open Pane</button>
           <button id="close-pane" class="btn">Close Pane</button>
         </div>
       </div>
     </div>
     <div id="divider"></div>
-    <iframe id="iframe" src="https://pragmaticdataservices.com"></iframe>
+    <iframe id="iframe"></iframe>
 
     <script type="text/javascript">
       document.addEventListener('DOMContentLoaded', function () {
+        const configMap = %%CONFIGMAP%%;
+
         const el = document.getElementById('h5p-container');
 
         const baseURL = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
@@ -210,6 +212,7 @@
         // Set up resizer action
         const divider = document.getElementById('divider');
         const left = document.getElementById('left');
+        const iframe = document.getElementById('iframe');
         const posKey = 'page-divider-left-width';
 
         divider.addEventListener('pointerdown', event => {
@@ -238,6 +241,10 @@
         function setSplitScreen(split) {
           if (split) {
             document.body.classList.add('splitscreen');
+            const iframeURL = iframe.getAttribute('src');
+            if (!iframeURL) {
+              iframe.setAttribute('src', configMap.splitURL);
+            }
           } else {
             document.body.classList.remove('splitscreen');
           }
@@ -248,6 +255,7 @@
         if (localStorage.getItem(splitKey) === 'true') {
           setSplitScreen(true);
         }
+        document.getElementById('new-window').setAttribute('href', configMap.splitURL);
       });
     </script>
   </body>

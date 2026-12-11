@@ -82,6 +82,7 @@ scorm-h5p-wrapper --help
 | `--output <path>` | `-o` | Output directory or filename for SCORM package. Can be a directory (file will use input name with .zip extension) or a full file path (including custom filename). | `.` (current directory) |
 | `--mastery <score>` | `-m` | Mastery score for SCORM | undefined |
 | `--components <file>` | `-c` | Path to H5P file containing components to merge into workspace | undefined |
+| `--config <key>=<value>` |   | Key value pairs inserted into the configMap object in index.html | empty |
 | `--help` | `-h` | Show help message | N/A |
 
 ### Programmatic Usage
