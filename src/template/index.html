@@ -251,6 +251,8 @@
           } else {
             document.body.classList.remove('splitscreen');
           }
+          /* Trigger H5P resize handler to update iframe height. */
+          window.dispatchEvent(new Event('resize'));
           localStorage.setItem(splitKey, split);
         }
         document.getElementById('open-pane').addEventListener('click', event => setSplitScreen(true));
