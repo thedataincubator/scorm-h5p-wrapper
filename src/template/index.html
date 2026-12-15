@@ -231,6 +231,8 @@
           if (divider.hasPointerCapture(event.pointerId)) {
             document.body.classList.remove('resizing');
             divider.releasePointerCapture(event.pointerId);
+            /* Trigger resize of Course Presentation element */
+            window.dispatchEvent(new Event('resize'));
             const widthPerc = left.clientWidth / document.body.clientWidth * 100;
             localStorage.setItem(posKey, `${widthPerc}%`);
           }
