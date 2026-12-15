@@ -59,8 +59,13 @@ for (let i = 0; i < args.length; i++) {
   } else if (arg === "-c" || arg === "--components") {
     componentsFilePath = args[++i];
   } else if (arg === "--config") {
-    const [key, value] = args[++i].split("=", 2);
-    configMap[key] = value;
+    const keyValue = args[++i];
+    const ind = keyValue.indexOf("=");
+    if (ind === -1) {
+      console.error(chalk.red(`Error: Failed to parse key=value from ${keyValue}`));
+      process.exit(1);
+    }
+    configMap[keyValue.slice(0, ind)] = keyValue.slice(ind+1);
   } else if (!arg.startsWith("-")) {
     h5pFilePath = arg;
   }
